@@ -6,40 +6,18 @@
 <title>Christmas Countdown | Days Until Christmas</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family: Georgia, serif;
-    background:#07352b;
-    color:white;
-    min-height:100vh;
-    text-align:center;
-    overflow-x:hidden;
-    position:relative;
-  }
+  body{font-family:Georgia, serif;background:#07352b;color:white;min-height:100vh;text-align:center;overflow-x:hidden;position:relative}
   /* SNOW */
-  .snowflake{
-    position:fixed; top:-20px; z-index:9999;
-    color:white; pointer-events:none;
-    animation: fall linear infinite;
-    opacity:0.9;
-  }
-  @keyframes fall{
-    to{ transform: translateY(110vh) rotate(360deg); }
-  }
-  .topbar{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:18px 30px;background:#043328;flex-wrap:wrap;gap:10px;position:relative;z-index:2;
-  }
+  .snowflake{position:fixed;top:-20px;z-index:9999;color:white;pointer-events:none;animation:fall linear infinite;opacity:.9}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 30px;background:#043328;flex-wrap:wrap;gap:10px;position:relative;z-index:2}
   .logo{font-size:28px;font-weight:bold;letter-spacing:1px}
   .logo small{display:block;font-size:11px;letter-spacing:5px;color:#e8c87a;font-family:Arial}
   .nav{display:flex;gap:22px;font-family:Arial;font-size:15px;opacity:.9}
   .nav span{cursor:pointer}
   .nav span:first-child{border-bottom:2px solid #e8c87a;padding-bottom:3px}
-  .btn{
-    border:1.5px solid #e8c87a;color:#e8c87a;
-    padding:9px 18px;border-radius:25px;font-family:Arial;cursor:pointer;
-    background:transparent;
-  }
-  .btn.active{ background:#e8c87a; color:#07352b; }
+  .btn{border:1.5px solid #e8c87a;color:#e8c87a;padding:9px 18px;border-radius:25px;font-family:Arial;cursor:pointer;background:transparent}
+  .btn.active{background:#e8c87a;color:#07352b}
   .hero{padding:45px 20px 30px;position:relative;z-index:1}
   .garland{font-size:28px;letter-spacing:4px}
   h1{font-size:clamp(42px,7vw,72px);font-weight:500;margin:10px 0 8px}
@@ -52,17 +30,11 @@
   .wish{color:#e8c87a;font-size:22px;margin-top:10px}
   .big{font-size:clamp(38px,6vw,60px);color:#e8c87a;font-style:italic;line-height:1.1}
   .small-msg{font-family:Arial;opacity:.85;margin:14px auto;max-width:650px;line-height:1.6}
-  .quote-box{
-    background:rgba(255,255,255,0.08);border:1px solid rgba(232,200,122,0.5);border-left:4px solid #e8c87a;
-    border-radius:14px;padding:20px 22px;max-width:600px;margin:22px auto;font-family:Georgia, serif;
-  }
+  .quote-box{background:rgba(255,255,255,.08);border:1px solid rgba(232,200,122,.5);border-left:4px solid #e8c87a;border-radius:14px;padding:20px 22px;max-width:600px;margin:22px auto}
   .quote-box p{font-size:19px;line-height:1.6;font-style:italic;color:#fff8d6}
   .quote-box span{display:block;margin-top:10px;font-family:Arial;font-size:13px;letter-spacing:2px;color:#e8c87a}
   .buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0}
-  .music-player{
-    background:rgba(255,255,255,0.1);border:1px solid #e8c87a;border-radius:20px;
-    padding:16px 20px;max-width:500px;margin:20px auto;font-family:Arial;
-  }
+  .music-player{background:rgba(255,255,255,.1);border:1px solid #e8c87a;border-radius:20px;padding:16px 20px;max-width:500px;margin:20px auto;font-family:Arial}
   .music-player p{font-size:15px;margin-bottom:12px}
   .music-controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
   .play-btn{background:#c1271b;border:none;color:white;padding:11px 22px;border-radius:25px;font-size:16px;cursor:pointer}
@@ -71,33 +43,18 @@
   .btn-red{background:#c1271b;border:none;color:white;padding:13px 24px;border-radius:25px;font-size:16px;cursor:pointer}
   .btn-outline{background:transparent;border:1.5px solid white;color:white;padding:13px 22px;border-radius:25px;font-size:16px;cursor:pointer}
   .bottom{display:flex;justify-content:space-between;align-items:flex-end;padding:0 25px;font-size:55px}
-
-  /* TRADITIONS SECTION - HIDDEN UNTIL CLICKED */
-  .traditions{
-    display:none;
-    max-width:650px;margin:25px auto;
-    background:rgba(0,0,0,0.25);border:1px solid #e8c87a;border-radius:18px;
-    padding:22px;text-align:left;font-family:Arial;
-  }
-  .traditions.show{ display:block; }
-  .traditions h2{font-family:Georgia, serif;color:#e8c87a;text-align:center;margin-bottom:12px}
+  .traditions{display:none;max-width:650px;margin:25px auto;background:rgba(0,0,0,.25);border:1px solid #e8c87a;border-radius:18px;padding:22px;text-align:left;font-family:Arial}
+  .traditions.show{display:block}
+  .traditions h2{font-family:Georgia,serif;color:#e8c87a;text-align:center;margin-bottom:12px}
   .traditions li{margin:12px 0;line-height:1.6;list-style:none}
   .traditions li b{color:#ffdd59}
-
   footer{font-family:Arial;font-size:13px;opacity:.9;padding:25px 18px 35px;background:#043328;position:relative;z-index:1}
-  .yobih{
-    font-family:Georgia, serif;font-size:clamp(40px,9vw,70px);font-weight:bold;
-    letter-spacing:12px;color:#fff8d6;margin-top:10px;text-transform:uppercase;
-    animation: glow 1.8s ease-in-out infinite alternate;
-  }
-  @keyframes glow{
-    from{ text-shadow: 0 0 5px #ffdd59, 0 0 15px #ffdd59, 0 0 25px #ffaa00, 0 0 40px #ff6600; }
-    to{ text-shadow: 0 0 10px #fff, 0 0 25px #ffdd59, 0 0 45px #ffaa00, 0 0 70px #ff3300; }
-  }
+  .yobih{font-family:Georgia,serif;font-size:clamp(40px,9vw,70px);font-weight:bold;letter-spacing:12px;color:#fff8d6;margin-top:10px;text-transform:uppercase;animation:glow 1.8s ease-in-out infinite alternate}
+  @keyframes glow{from{text-shadow:0 0 5px #ffdd59,0 0 15px #ffdd59,0 0 25px #ffaa00,0 0 40px #ff6600}to{text-shadow:0 0 10px #fff,0 0 25px #ffdd59,0 0 45px #ffaa00,0 0 70px #ff3300}}
   .made-by{color:#e8c87a;font-size:14px;letter-spacing:3px;margin-top:5px}
-  .love-msg{font-family:Arial;font-size:18px;margin-top:14px;color:#ff8fa3;font-weight:bold;animation: heartbeat 1.5s ease-in-out infinite}
-  @keyframes heartbeat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
-  @media(max-width:650px){ .box{width:135px}.box b{font-size:58px}.nav{display:none}.yobih{letter-spacing:6px} }
+  .love-msg{font-family:Arial;font-size:18px;margin-top:14px;color:#ff8fa3;font-weight:bold;animation:heartbeat 1.5s ease-in-out infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  @media(max-width:650px){.box{width:135px}.box b{font-size:58px}.nav{display:none}.yobih{letter-spacing:6px}}
 </style>
 </head>
 <body>
@@ -132,18 +89,19 @@
   </div>
 
   <div class="music-player">
-    <p>🎵 <b>Now Playing:</b> Christmas Song</p>
+    <p>🎵 <b>Now Playing:</b> Jingle Bells - Christmas Song</p>
     <div class="music-controls">
       <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶ Play Song</button>
       <label>Volume:</label>
       <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" onchange="setVolume(this.value)">
     </div>
-    <audio id="christmasAudio" loop preload="auto">
-      <source src="christmas-song.mp3" type="audio/mpeg">
-     <source src="christmas-song.mp3" type="audio/mp4">
+    <!-- ONLINE SONG - NO UPLOAD NEEDED -->
+    <audio id="christmasAudio" loop preload="auto" crossorigin="anonymous">
+      <source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jingle%20Bells.mp3" type="audio/mpeg">
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg">
       Your browser does not support audio.
     </audio>
-    <p id="musicStatus" style="font-size:12px;opacity:0.7;margin-top:8px">Upload christmas-song.mp3 in same folder to hear music</p>
+    <p id="musicStatus" style="font-size:12px;opacity:.7;margin-top:8px">Press Play to hear Jingle Bells 🎄</p>
   </div>
 
   <div class="buttons">
@@ -151,7 +109,6 @@
     <button class="btn-outline" onclick="showTraditions()">Explore Christmas Traditions →</button>
   </div>
 
-  <!-- TRADITIONS - OPENS WHEN YOU CLICK EXPLORE -->
   <div class="traditions" id="traditionsBox">
     <h2>🎄 Christmas Traditions 🎄</h2>
     <ul>
@@ -166,10 +123,7 @@
   </div>
 </div>
 
-<div class="bottom">
-  <div>🎄🎁🎁</div>
-  <div>🎁🎁🎄</div>
-</div>
+<div class="bottom"><div>🎄🎁🎁</div><div>🎁🎁🎄</div></div>
 
 <footer>
   <div>✳️ © 2024 Christmas Countdown • Made with love for the holidays ✳️</div>
@@ -179,99 +133,67 @@
 </footer>
 
 <script>
-  // COUNTDOWN
   function getNextChristmas(){
-    const now = new Date();
-    let christmas = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
-    if(now > christmas) christmas = new Date(now.getFullYear()+1, 11, 25, 0, 0, 0);
-    return christmas;
+    const now=new Date();
+    let c=new Date(now.getFullYear(),11,25,0,0,0);
+    if(now>c) c=new Date(now.getFullYear()+1,11,25,0,0,0);
+    return c;
   }
-  const target = getNextChristmas();
+  const target=getNextChristmas();
   function update(){
-    const now = new Date();
-    const diff = target - now;
-    if(diff <= 0){
-      document.getElementById("christmasMessage").textContent = "🎅 Merry Christmas! May your day be filled with love, laughter and blessings! 🎁";
-      return;
-    }
-    document.getElementById("days").textContent = Math.floor(diff/(1000*60*60*24));
-    document.getElementById("hours").textContent = String(Math.floor(diff/(1000*60*60)%24)).padStart(2,'0');
-    document.getElementById("minutes").textContent = String(Math.floor(diff/(1000*60)%60)).padStart(2,'0');
-    document.getElementById("seconds").textContent = String(Math.floor(diff/1000%60)).padStart(2,'0');
+    const now=new Date(); const diff=target-now;
+    if(diff<=0){document.getElementById("christmasMessage").textContent="🎅 Merry Christmas! May your day be filled with love, laughter and blessings! 🎁";return;}
+    document.getElementById("days").textContent=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("hours").textContent=String(Math.floor(diff/(1000*60*60)%24)).padStart(2,'0');
+    document.getElementById("minutes").textContent=String(Math.floor(diff/(1000*60)%60)).padStart(2,'0');
+    document.getElementById("seconds").textContent=String(Math.floor(diff/1000%60)).padStart(2,'0');
   }
-  update();
-  setInterval(update, 1000);
+  update(); setInterval(update,1000);
 
-  // MUSIC - NOW WORKING
-  const audio = document.getElementById("christmasAudio");
-  const playBtn = document.getElementById("playBtn");
-  const musicStatus = document.getElementById("musicStatus");
-  audio.volume = 0.7;
+  const audio=document.getElementById("christmasAudio");
+  const playBtn=document.getElementById("playBtn");
+  const musicStatus=document.getElementById("musicStatus");
+  audio.volume=0.7;
   function toggleMusic(){
     if(audio.paused){
-      audio.play().then(()=>{
-        playBtn.textContent = "⏸ Pause Song";
-        playBtn.classList.add("playing");
-        musicStatus.textContent = "🎶 Playing... Merry Christmas!";
-      }).catch(()=>{
-        alert("Please upload christmas-song.mp3 in the same folder as index.html to play music.");
-      });
+      audio.play().then(()=>{playBtn.textContent="⏸ Pause Song";playBtn.classList.add("playing");musicStatus.textContent="🎶 Playing... Merry Christmas!";})
+      .catch(()=>{alert("Song could not load. Check your internet and try again.");});
     } else {
-      audio.pause();
-      playBtn.textContent = "▶ Play Song";
-      playBtn.classList.remove("playing");
-      musicStatus.textContent = "Paused ⏸";
+      audio.pause();playBtn.textContent="▶ Play Song";playBtn.classList.remove("playing");musicStatus.textContent="Paused ⏸";
     }
   }
-  function setVolume(v){ audio.volume = v; }
+  function setVolume(v){audio.volume=v;}
 
-  // SHARE - WORKING
   function sharePage(){
-    const text = "Christmas Countdown - " + document.getElementById("days").textContent + " days left until Christmas! 🎄 Made by YOBIH";
-    if(navigator.share){ navigator.share({title:"Christmas Countdown", text:text, url:location.href}); }
-    else { navigator.clipboard.writeText(location.href); alert("Link copied! Share the magic 🎄"); }
+    const text="Christmas Countdown - "+document.getElementById("days").textContent+" days left until Christmas! 🎄 Made by YOBIH";
+    if(navigator.share){navigator.share({title:"Christmas Countdown",text:text,url:location.href});}
+    else{navigator.clipboard.writeText(location.href);alert("Link copied! Share the magic 🎄");}
   }
 
-  // NAV + TRADITIONS - NOW WORKING
-  function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
-  function scrollToCountdown(){ document.getElementById("countdownSection").scrollIntoView({behavior:'smooth'}); }
-  function showTraditions(){
-    const box = document.getElementById("traditionsBox");
-    box.classList.add("show");
-    box.scrollIntoView({behavior:'smooth'});
-  }
-  function hideTraditions(){ document.getElementById("traditionsBox").classList.remove("show"); }
+  function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+  function scrollToCountdown(){document.getElementById("countdownSection").scrollIntoView({behavior:'smooth'});}
+  function showTraditions(){const b=document.getElementById("traditionsBox");b.classList.add("show");b.scrollIntoView({behavior:'smooth'});}
+  function hideTraditions(){document.getElementById("traditionsBox").classList.remove("show");}
 
-  // GET FESTIVE = FALLING SNOW - NOW WORKING
-  let snowOn = false;
-  let snowInterval;
+  let snowOn=false; let snowInterval;
   function toggleSnow(){
-    const btn = document.getElementById("festiveBtn");
-    const container = document.getElementById("snowContainer");
-    snowOn = !snowOn;
-    if(snowOn){
-      btn.textContent = "Stop Snow ❄️";
-      btn.classList.add("active");
-      createSnow();
-      snowInterval = setInterval(createSnow, 400);
-    } else {
-      btn.textContent = "Get Festive ⭐";
-      btn.classList.remove("active");
-      clearInterval(snowInterval);
-      container.innerHTML = "";
-    }
+    const btn=document.getElementById("festiveBtn");
+    const container=document.getElementById("snowContainer");
+    snowOn=!snowOn;
+    if(snowOn){btn.textContent="Stop Snow ❄️";btn.classList.add("active");createSnow();snowInterval=setInterval(createSnow,400);}
+    else{btn.textContent="Get Festive ⭐";btn.classList.remove("active");clearInterval(snowInterval);container.innerHTML="";}
   }
   function createSnow(){
-    const container = document.getElementById("snowContainer");
-    if(container.children.length > 40) return;
-    const flake = document.createElement("div");
-    flake.className = "snowflake";
-    flake.textContent = Math.random() > 0.5 ? "❄️" : "❆";
-    flake.style.left = Math.random()*100 + "vw";
-    flake.style.fontSize = (12 + Math.random()*20) + "px";
-    flake.style.animationDuration = (4 + Math.random()*5) + "s";
+    const container=document.getElementById("snowContainer");
+    if(container.children.length>40) return;
+    const flake=document.createElement("div");
+    flake.className="snowflake";
+    flake.textContent=Math.random()>0.5?"❄️":"❆";
+    flake.style.left=Math.random()*100+"vw";
+    flake.style.fontSize=(12+Math.random()*20)+"px";
+    flake.style.animationDuration=(4+Math.random()*5)+"s";
     container.appendChild(flake);
-    setTimeout(()=> flake.remove(), 9000);
+    setTimeout(()=>flake.remove(),9000);
   }
 </script>
 
