@@ -5,81 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Countdown | Days Until Christmas</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia, serif;background:#07352b;color:white;min-height:100vh;text-align:center;overflow-x:hidden}
-  .snowflake{position:fixed;top:-20px;z-index:9999;pointer-events:none;animation:fall linear infinite;opacity:.9}
-  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 30px;background:#043328;flex-wrap:wrap;gap:10px}
-  .logo{font-size:28px;font-weight:bold}
-  .logo small{display:block;font-size:11px;letter-spacing:5px;color:#e8c87a;font-family:Arial}
-  .nav{display:flex;gap:22px;font-family:Arial;font-size:15px;opacity:.9}
-  .nav span{cursor:pointer}
-  .btn{border:1.5px solid #e8c87a;color:#e8c87a;padding:9px 18px;border-radius:25px;font-family:Arial;cursor:pointer;background:transparent}
-  .btn.active{background:#e8c87a;color:#07352b}
-  .hero{padding:35px 20px 30px}
-  .garland{font-size:28px;letter-spacing:4px}
-  h1{font-size:clamp(42px,7vw,72px);font-weight:500;margin:10px 0 8px}
-  .sub{font-family:Arial;opacity:.85;line-height:1.6;font-size:17px}
-
-  /* NEW 1 - BIG YOBIH PROFILE */
-  .profile-card{background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(232,200,122,.15));border:2px solid #e8c87a;border-radius:22px;padding:22px 18px;max-width:600px;margin:22px auto 5px;box-shadow:0 15px 35px rgba(0,0,0,.35)}
-  .profile-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #e8c87a;box-shadow:0 0 25px #e8c87a;background:#c1271b;display:block;margin:0 auto 12px;font-size:60px;line-height:122px;font-weight:bold}
-  .profile-name{font-size:38px;letter-spacing:8px;color:#fff8d6;text-shadow:0 0 15px #ffdd59}
-  .profile-role{font-family:Arial;color:#e8c87a;letter-spacing:3px;font-size:13px;margin-top:6px}
-  .profile-bio{font-family:Arial;font-size:15px;line-height:1.6;opacity:.9;margin-top:10px}
-
-  .countdown{display:flex;justify-content:center;gap:16px;margin:32px 0;flex-wrap:wrap}
-  .box{background:linear-gradient(#d32f23,#8e120a);border-radius:14px;width:170px;padding:22px 10px;box-shadow:0 15px 30px rgba(0,0,0,.35)}
-  .box b{font-size:78px;line-height:1;font-family:Arial}
-  .box p{font-family:Arial;letter-spacing:2px;margin-top:8px;font-size:16px}
-  .colon{font-size:50px;align-self:center;font-family:Arial}
-  .wish{color:#e8c87a;font-size:22px;margin-top:10px}
-  .big{font-size:clamp(38px,6vw,60px);color:#e8c87a;font-style:italic;line-height:1.1}
-  .small-msg{font-family:Arial;opacity:.85;margin:14px auto;max-width:650px;line-height:1.6}
-  .quote-box{background:rgba(255,255,255,.08);border:1px solid rgba(232,200,122,.5);border-left:4px solid #e8c87a;border-radius:14px;padding:20px 22px;max-width:600px;margin:22px auto}
-  .quote-box p{font-size:19px;line-height:1.6;font-style:italic;color:#fff8d6}
-  .quote-box span{display:block;margin-top:10px;font-family:Arial;font-size:13px;letter-spacing:2px;color:#e8c87a}
-
-  /* NEW 2 - WISH BOX */
-  .wish-section{background:rgba(255,255,255,.08);border:1px solid #e8c87a;border-radius:22px;padding:22px 18px;max-width:600px;margin:22px auto;font-family:Arial}
-  .wish-section h2{font-family:Georgia,serif;color:#e8c87a;font-size:26px;margin-bottom:8px}
-  .wish-section p{font-size:14px;opacity:.85;margin-bottom:14px}
-  .wish-section input,.wish-section textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:white;font-family:Arial;font-size:15px;margin-bottom:10px;outline:none}
-  .wish-section textarea{height:80px;resize:none}
-  .wish-section input::placeholder,.wish-section textarea::placeholder{color:rgba(255,255,255,.6)}
-  .wish-list{text-align:left;margin-top:16px}
-  .wish-item{background:rgba(0,0,0,.25);border-left:4px solid #ffdd59;border-radius:12px;padding:12px 14px;margin-bottom:10px}
-  .wish-item b{color:#ffdd59}
-  .wish-item span{display:block;margin-top:4px;line-height:1.5}
-
-  .buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0}
-  .music-player{background:rgba(255,255,255,.1);border:1px solid #e8c87a;border-radius:20px;padding:16px 20px;max-width:500px;margin:20px auto;font-family:Arial}
-  .play-btn{background:#c1271b;border:none;color:white;padding:11px 22px;border-radius:25px;font-size:16px;cursor:pointer}
-  .play-btn.playing{background:#e8c87a;color:#07352b}
-  .btn-red{background:#c1271b;border:none;color:white;padding:13px 24px;border-radius:25px;font-size:16px;cursor:pointer}
-  .btn-outline{background:transparent;border:1.5px solid white;color:white;padding:13px 22px;border-radius:25px;font-size:16px;cursor:pointer}
-  .bottom{display:flex;justify-content:space-between;align-items:flex-end;padding:0 25px;font-size:55px}
-  .traditions{display:none;max-width:650px;margin:25px auto;background:rgba(0,0,0,.25);border:1px solid #e8c87a;border-radius:18px;padding:22px;text-align:left;font-family:Arial}
-  .traditions.show{display:block}
-  .traditions h2{font-family:Georgia,serif;color:#e8c87a;text-align:center;margin-bottom:12px}
-  .traditions li{margin:12px 0;line-height:1.6;list-style:none}
-  .traditions li b{color:#ffdd59}
-  footer{font-family:Arial;font-size:13px;padding:25px 18px 35px;background:#043328}
-  .yobih{font-family:Georgia,serif;font-size:clamp(40px,9vw,70px);font-weight:bold;letter-spacing:12px;color:#fff8d6;margin-top:10px;text-transform:uppercase;animation:glow 1.8s ease-in-out infinite alternate}
-  @keyframes glow{from{text-shadow:0 0 5px #ffdd59,0 0 15px #ffdd59,0 0 25px #ffaa00,0 0 40px #ff6600}to{text-shadow:0 0 10px #fff,0 0 25px #ffdd59,0 0 45px #ffaa00,0 0 70px #ff3300}}
-  .made-by{color:#e8c87a;font-size:14px;letter-spacing:3px;margin-top:5px}
-  .love-msg{font-size:18px;margin-top:14px;color:#ff8fa3;font-weight:bold;animation:heartbeat 1.5s ease-in-out infinite}
-  @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-  @media(max-width:650px){.box{width:135px}.box b{font-size:58px}.nav{display:none}.yobih{letter-spacing:6px}.profile-name{letter-spacing:4px;font-size:32px}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#07352b;color:white;min-height:100vh;text-align:center;overflow-x:hidden}
+.snowflake{position:fixed;top:-20px;z-index:9999;pointer-events:none;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 30px;background:#043328;flex-wrap:wrap;gap:10px}
+.logo{font-size:28px;font-weight:bold}
+.logo small{display:block;font-size:11px;letter-spacing:5px;color:#e8c87a;font-family:Arial}
+.nav{display:flex;gap:22px;font-family:Arial;font-size:15px;opacity:.9}
+.nav span{cursor:pointer}
+.btn{border:1.5px solid #e8c87a;color:#e8c87a;padding:9px 18px;border-radius:25px;font-family:Arial;cursor:pointer;background:transparent}
+.btn.active{background:#e8c87a;color:#07352b}
+.hero{padding:35px 20px 30px}
+.garland{font-size:28px;letter-spacing:4px}
+h1{font-size:clamp(42px,7vw,72px);font-weight:500;margin:10px 0 8px}
+.sub{font-family:Arial;opacity:.85;line-height:1.6;font-size:17px}
+.profile-card{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(232,200,122,.15));border:2px solid #e8c87a;border-radius:22px;padding:22px 18px;max-width:600px;margin:22px auto 5px;box-shadow:0 15px 35px rgba(0,0,0,.35)}
+.profile-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #e8c87a;box-shadow:0 0 25px #e8c87a;background:#c1271b;display:block;margin:0 auto 12px;font-size:60px;line-height:122px;font-weight:bold}
+.profile-name{font-size:38px;letter-spacing:8px;color:#fff8d6;text-shadow:0 0 15px #ffdd59}
+.profile-role{font-family:Arial;color:#e8c87a;letter-spacing:3px;font-size:13px;margin-top:6px}
+.profile-bio{font-family:Arial;font-size:15px;line-height:1.6;opacity:.9;margin-top:10px}
+.countdown{display:flex;justify-content:center;gap:16px;margin:32px 0;flex-wrap:wrap}
+.box{background:linear-gradient(#d32f23,#8e120a);border-radius:14px;width:170px;padding:22px 10px;box-shadow:0 15px 30px rgba(0,0,0,.35)}
+.box b{font-size:78px;line-height:1;font-family:Arial}
+.box p{font-family:Arial;letter-spacing:2px;margin-top:8px;font-size:16px}
+.colon{font-size:50px;align-self:center;font-family:Arial}
+.wish{color:#e8c87a;font-size:22px;margin-top:10px}
+.big{font-size:clamp(38px,6vw,60px);color:#e8c87a;font-style:italic;line-height:1.1}
+.small-msg{font-family:Arial;opacity:.85;margin:14px auto;max-width:650px;line-height:1.6}
+.quote-box{background:rgba(255,255,255,.08);border:1px solid rgba(232,200,122,.5);border-left:4px solid #e8c87a;border-radius:14px;padding:20px 22px;max-width:600px;margin:22px auto}
+.quote-box p{font-size:19px;line-height:1.6;font-style:italic;color:#fff8d6}
+.quote-box span{display:block;margin-top:10px;font-family:Arial;font-size:13px;letter-spacing:2px;color:#e8c87a}
+.wish-section{background:rgba(255,255,255,.08);border:1px solid #e8c87a;border-radius:22px;padding:22px 18px;max-width:600px;margin:22px auto;font-family:Arial}
+.wish-section h2{font-family:Georgia,serif;color:#e8c87a;font-size:26px;margin-bottom:8px}
+.wish-section p{font-size:14px;opacity:.85;margin-bottom:14px}
+.wish-section input,.wish-section textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:white;font-family:Arial;font-size:15px;margin-bottom:10px;outline:none}
+.wish-section textarea{height:80px;resize:none}
+.wish-section input::placeholder,.wish-section textarea::placeholder{color:rgba(255,255,255,.6)}
+.wish-list{text-align:left;margin-top:16px}
+.wish-item{background:rgba(0,0,0,.25);border-left:4px solid #ffdd59;border-radius:12px;padding:12px 14px;margin-bottom:10px;overflow-wrap:anywhere}
+.wish-item b{color:#ffdd59}
+.wish-item span{display:block;margin-top:4px;line-height:1.5}
+.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.music-player{background:rgba(255,255,255,.1);border:1px solid #e8c87a;border-radius:20px;padding:16px 20px;max-width:500px;margin:20px auto;font-family:Arial}
+.play-btn{background:#c1271b;border:none;color:white;padding:11px 22px;border-radius:25px;font-size:16px;cursor:pointer}
+.play-btn.playing{background:#e8c87a;color:#07352b}
+.btn-red{background:#c1271b;border:none;color:white;padding:13px 24px;border-radius:25px;font-size:16px;cursor:pointer}
+.btn-outline{background:transparent;border:1.5px solid white;color:white;padding:13px 22px;border-radius:25px;font-size:16px;cursor:pointer}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;padding:0 25px;font-size:55px}
+.traditions{display:none;max-width:650px;margin:25px auto;background:rgba(0,0,0,.25);border:1px solid #e8c87a;border-radius:18px;padding:22px;text-align:left;font-family:Arial}
+.traditions.show{display:block}
+.traditions h2{font-family:Georgia,serif;color:#e8c87a;text-align:center;margin-bottom:12px}
+.traditions li{margin:12px 0;line-height:1.6;list-style:none}
+.traditions li b{color:#ffdd59}
+footer{font-family:Arial;font-size:13px;padding:25px 18px 35px;background:#043328}
+.yobih{font-family:Georgia,serif;font-size:clamp(40px,9vw,70px);font-weight:bold;letter-spacing:12px;color:#fff8d6;margin-top:10px;text-transform:uppercase;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #ffdd59,0 0 15px #ffdd59,0 0 25px #ffaa00,0 0 40px #ff6600}to{text-shadow:0 0 10px #fff,0 0 25px #ffdd59,0 0 45px #ffaa00,0 0 70px #ff3300}}
+.made-by{color:#e8c87a;font-size:14px;letter-spacing:3px;margin-top:5px}
+.love-msg{font-size:18px;margin-top:14px;color:#ff8fa3;font-weight:bold;animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-width:650px){.box{width:135px}.box b{font-size:58px}.colon{display:none}.nav{display:none}.yobih{letter-spacing:6px}.profile-name{letter-spacing:4px;font-size:32px}}
 </style>
 </head>
 <body>
-
 <div id="snowContainer"></div>
 
 <div class="topbar">
   <div class="logo">🎄 Christmas<small>COUNTDOWN</small></div>
-  <div class="nav"><span onclick="scrollToTop()">Home</span><span onclick="scrollToCountdown()">Countdown</span><span onclick="showTraditions()">About Christmas</span><span onclick="showTraditions()">Activities</span><span onclick="showTraditions()">Gallery</span></div>
+  <div class="nav"><span onclick="scrollToTop()">Home</span><span onclick="scrollToCountdown()">Countdown</span><span onclick="showTraditions()">About Christmas</span></div>
   <button class="btn" id="festiveBtn" onclick="toggleSnow()">Get Festive ⭐</button>
 </div>
 
@@ -88,7 +81,6 @@
   <h1>Christmas Countdown</h1>
   <p class="sub">The magic of Christmas is almost here —<br>let's count down together!</p>
 
-  <!-- NEW 1: BIG PROFILE -->
   <div class="profile-card">
     <img class="profile-photo" src="yobih.jpg" alt="Y" onerror="this.style.display='none';document.getElementById('yFallback').style.display='block'">
     <div id="yFallback" class="profile-photo" style="display:none">Y</div>
@@ -105,7 +97,7 @@
   </div>
 
   <p class="wish">Wishing you a season filled with</p>
-  <div class="big">Warmth, Joy & Love 😍 </div>
+  <div class="big">Warmth, Joy & Love 😍</div>
   <p class="small-msg" id="christmasMessage">May your days be merry, your heart be light, and your home be filled with love this Christmas.</p>
 
   <div class="quote-box">
@@ -118,7 +110,7 @@
     <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap">
       <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶ Play Song</button>
       <label>Volume:</label>
-      <input type="range" min="0" max="1" step="0.01" value="0.7" onchange="setVolume(this.value)">
+      <input type="range" min="0" max="1" step="0.01" value="0.7" oninput="setVolume(this.value)">
     </div>
     <audio id="christmasAudio" loop preload="auto">
       <source src="christmas-song.mp3" type="audio/mpeg">
@@ -127,15 +119,14 @@
     <p id="musicStatus" style="font-size:12px;opacity:.7;margin-top:8px">Press Play to hear your Christmas song 🎄</p>
   </div>
 
-  <!-- NEW 2: SEND A WISH -->
   <div class="wish-section">
     <h2>💌 Send a Christmas Wish</h2>
     <p>Write your wish and it will appear below for everyone to see!</p>
-    <input type="text" id="wishName" placeholder="Your Name... e.g. Yobih">
-    <textarea id="wishText" placeholder="Your Christmas Wish... e.g. I wish everyone happiness and love!"></textarea>
-    <button class="btn-red" onclick="sendWish()" style="width:100%">Send My Wish 🎄✨</button>
+    <input type="text" id="wishName" maxlength="40" placeholder="Your Name... e.g. Yobih">
+    <textarea id="wishText" maxlength="200" placeholder="Your Christmas Wish... e.g. I wish everyone happiness and love!"></textarea>
+    <button class="btn-red" id="sendBtn" onclick="sendWish()" style="width:100%">Send My Wish 🎄✨</button>
     <div class="wish-list" id="wishList"></div>
-    <p id="wishCount" style="margin-top:10px;opacity:.7">No wishes yet — be the first! 🎁</p>
+    <p id="wishCount" style="margin-top:10px;opacity:.7">Loading wishes...</p>
   </div>
 
   <div class="buttons">
@@ -166,64 +157,102 @@
   <div class="love-msg">Dev YOBIH loves you ❤️</div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // COUNTDOWN
-  function getNextChristmas(){ var now=new Date(); var c=new Date(now.getFullYear(),11,25,0,0,0); if(now>c){ c=new Date(now.getFullYear()+1,11,25,0,0,0);} return c; }
-  var target=getNextChristmas();
-  function update(){ var diff=target-new Date(); if(diff<=0){ document.getElementById("christmasMessage").textContent="🎅 Merry Christmas!"; return; }
-    document.getElementById("days").textContent=Math.floor(diff/86400000);
-    document.getElementById("hours").textContent=String(Math.floor(diff/3600000%24)).padStart(2,'0');
-    document.getElementById("minutes").textContent=String(Math.floor(diff/60000%60)).padStart(2,'0');
-    document.getElementById("seconds").textContent=String(Math.floor(diff/1000%60)).padStart(2,'0');
-  }
-  update(); setInterval(update,1000);
+var SUPABASE_URL = "https://fnkkerxvbulwkjuxijft.supabase.co";
+var SUPABASE_KEY = "sb_publishable_TZxLy2pnlWegVxW9bBuiGw_4jONUaSD";
 
-  // MUSIC
-  var audio=document.getElementById("christmasAudio");
-  var playBtn=document.getElementById("playBtn");
-  var musicStatus=document.getElementById("musicStatus");
-  audio.volume=0.7;
-  function toggleMusic(){
-    if(audio.paused){ audio.play().then(function(){ playBtn.textContent="⏸ Pause Song"; playBtn.classList.add("playing"); musicStatus.textContent="🎶 Playing... Merry Christmas!"; }).catch(function(){ musicStatus.textContent="Song file not found"; }); }
-    else { audio.pause(); playBtn.textContent="▶ Play Song"; playBtn.classList.remove("playing"); musicStatus.textContent="Paused ⏸"; }
-  }
-  function setVolume(v){ audio.volume=v; }
+function byId(id){ return document.getElementById(id); }
 
-  // NEW 2 - WISHES
-  var wishes = JSON.parse(localStorage.getItem("christmasWishes") || "[]");
-  function renderWishes(){
-    var list = document.getElementById("wishList");
-    var count = document.getElementById("wishCount");
-    if(wishes.length===0){ list.innerHTML=""; count.textContent="No wishes yet — be the first! 🎁"; return; }
-    count.textContent = "🎁 " + wishes.length + " beautiful wish(es) so far!";
-    list.innerHTML = wishes.slice().reverse().map(function(w){
-      return '<div class="wish-item"><b>🎄 ' + w.name + '</b><span>' + w.text + '</span></div>';
-    }).join("");
-  }
-  function sendWish(){
-    var name = document.getElementById("wishName").value.trim();
-    var text = document.getElementById("wishText").value.trim();
-    if(!name || !text){ alert("Please write your name and your wish! 💌"); return; }
-    wishes.push({name:name, text:text});
-    localStorage.setItem("christmasWishes", JSON.stringify(wishes));
-    document.getElementById("wishName").value=""; document.getElementById("wishText").value="";
-    renderWishes();
-    alert("Your wish was sent! 🎄✨ Thank you, " + name + "!");
-  }
-  renderWishes();
+// COUNTDOWN
+function update(){
+  var now=new Date(), target=new Date(now.getFullYear(),11,25);
+  var isDay=now.getMonth()===11 && now.getDate()===25;
+  if(!isDay && now>target) target.setFullYear(now.getFullYear()+1);
+  var diff=isDay?0:target-now;
+  if(isDay) byId("christmasMessage").textContent="🎅 Merry Christmas!";
+  byId("days").textContent=Math.floor(diff/86400000);
+  byId("hours").textContent=String(Math.floor(diff/3600000%24)).padStart(2,'0');
+  byId("minutes").textContent=String(Math.floor(diff/60000%60)).padStart(2,'0');
+  byId("seconds").textContent=String(Math.floor(diff/1000%60)).padStart(2,'0');
+}
+update(); setInterval(update,1000);
 
-  // SHARE + NAV
-  function sharePage(){ var text="Christmas Countdown - "+document.getElementById("days").textContent+" days left until Christmas! 🎄 Made by YOBIH"; if(navigator.share){ navigator.share({title:"Christmas Countdown",text:text,url:location.href}); } else { navigator.clipboard.writeText(location.href); alert("Link copied! Share the magic 🎄"); } }
-  function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
-  function scrollToCountdown(){ document.getElementById("countdownSection").scrollIntoView({behavior:'smooth'}); }
-  function showTraditions(){ var b=document.getElementById("traditionsBox"); b.classList.add("show"); b.scrollIntoView({behavior:'smooth'}); }
-  function hideTraditions(){ document.getElementById("traditionsBox").classList.remove("show"); }
+// MUSIC
+var audio=byId("christmasAudio"), playBtn=byId("playBtn"), musicStatus=byId("musicStatus");
+audio.volume=0.7;
+function toggleMusic(){
+  if(audio.paused){
+    audio.play().then(function(){ playBtn.textContent="⏸ Pause Song"; playBtn.classList.add("playing"); musicStatus.textContent="🎶 Playing... Merry Christmas!"; })
+    .catch(function(){ musicStatus.textContent="Could not play the song"; });
+  } else {
+    audio.pause(); playBtn.textContent="▶ Play Song"; playBtn.classList.remove("playing"); musicStatus.textContent="Paused ⏸";
+  }
+}
+function setVolume(v){ audio.volume=v; }
 
-  // SNOW
-  var snowOn=false; var snowInterval;
-  function toggleSnow(){ var btn=document.getElementById("festiveBtn"); var container=document.getElementById("snowContainer"); snowOn=!snowOn; if(snowOn){ btn.textContent="Stop Snow ❄️"; btn.classList.add("active"); createSnow(); snowInterval=setInterval(createSnow,400); } else { btn.textContent="Get Festive ⭐"; btn.classList.remove("active"); clearInterval(snowInterval); container.innerHTML=""; } }
-  function createSnow(){ var container=document.getElementById("snowContainer"); if(container.children.length>40) return; var flake=document.createElement("div"); flake.className="snowflake"; flake.textContent=Math.random()>0.5?"❄️":"❆"; flake.style.left=Math.random()*100+"vw"; flake.style.fontSize=(12+Math.random()*20)+"px"; flake.style.animationDuration=(4+Math.random()*5)+"s"; container.appendChild(flake); setTimeout(function(){ flake.remove(); },9000); }
+// SHARED WISHES
+var db=null;
+try{ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ console.error(e); }
+
+async function loadWishes(){
+  var count=byId("wishCount");
+  if(!db){ count.textContent="Wish wall is not connected yet 🎁"; return; }
+  var res=await db.from("wishes").select("name,message",{count:"exact"}).order("created_at",{ascending:false}).limit(50);
+  if(res.error){ console.error(res.error); count.textContent="Could not load wishes, please refresh."; return; }
+  byId("wishList").replaceChildren(...res.data.map(function(w){
+    var item=document.createElement("div"), b=document.createElement("b"), s=document.createElement("span");
+    item.className="wish-item"; b.textContent="🎄 "+w.name; s.textContent=w.message;
+    item.append(b,s); return item;
+  }));
+  count.textContent=res.count ? "🎁 "+res.count+" beautiful wish(es) so far!" : "No wishes yet — be the first! 🎁";
+}
+async function sendWish(){
+  var n=byId("wishName"), t=byId("wishText"), btn=byId("sendBtn");
+  var name=n.value.trim(), message=t.value.trim();
+  if(!name || !message){ alert("Please write your name and your wish! 💌"); return; }
+  if(!db){ alert("Wish wall is not connected yet."); return; }
+  btn.disabled=true;
+  var res=await db.from("wishes").insert({name:name,message:message});
+  btn.disabled=false;
+  if(res.error){ console.error(res.error); alert("Wish not sent, please try again."); return; }
+  n.value=""; t.value="";
+  loadWishes();
+  alert("Your wish was sent! 🎄✨ Thank you, "+name+"!");
+}
+loadWishes();
+setInterval(loadWishes,30000);
+
+// SHARE + NAV
+function sharePage(){
+  var text="Christmas Countdown - "+byId("days").textContent+" days left until Christmas! 🎄 Made by YOBIH";
+  if(navigator.share){ navigator.share({title:"Christmas Countdown",text:text,url:location.href}).catch(function(){}); }
+  else { navigator.clipboard.writeText(location.href); alert("Link copied! Share the magic 🎄"); }
+}
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function scrollToCountdown(){ byId("countdownSection").scrollIntoView({behavior:'smooth'}); }
+function showTraditions(){ var b=byId("traditionsBox"); b.classList.add("show"); b.scrollIntoView({behavior:'smooth'}); }
+function hideTraditions(){ byId("traditionsBox").classList.remove("show"); }
+
+// SNOW
+var snowOn=false, snowInterval;
+function toggleSnow(){
+  var btn=byId("festiveBtn"); snowOn=!snowOn;
+  if(snowOn){ btn.textContent="Stop Snow ❄️"; btn.classList.add("active"); createSnow(); snowInterval=setInterval(createSnow,400); }
+  else { btn.textContent="Get Festive ⭐"; btn.classList.remove("active"); clearInterval(snowInterval); byId("snowContainer").innerHTML=""; }
+}
+function createSnow(){
+  var container=byId("snowContainer");
+  if(container.children.length>40) return;
+  var flake=document.createElement("div");
+  flake.className="snowflake";
+  flake.textContent=Math.random()>0.5?"❄️":"❆";
+  flake.style.left=Math.random()*100+"vw";
+  flake.style.fontSize=(12+Math.random()*20)+"px";
+  flake.style.animationDuration=(4+Math.random()*5)+"s";
+  container.appendChild(flake);
+  setTimeout(function(){ flake.remove(); },9000);
+}
 </script>
-
 </body>
 </html>
